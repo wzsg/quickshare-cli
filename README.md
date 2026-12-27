@@ -54,27 +54,26 @@ qs rm /readme.txt
 
 远程路径使用正斜杠。同名时用 `id:<ID>` 指定条目。单文件上传先计算摘要，再分片发送。中断后用相同文件和目标目录重试可复用未过期的分片会话。目录上传会创建新目录，不合并已有目录。下载不会覆盖现有文件，目录下载要求目标目录不存在。删除文件夹仅支持空目录。通过管道写入文件会在内存中缓冲输入，大文件请直接上传。
 
-## 文本、分组与分享
+## 文件编辑与分享
 
-```sh
-qs group create 工作
-qs text create 周报 --group 工作 --from ./report.md
-qs text list
-qs text get 周报
-qs text append 周报 --from ./extra.md
-qs text lock 周报
-qs text edit 周报
-qs text move 周报 /
-qs share send 周报 --text --user alice
+```bash
+qs mkdir 工作
+qs create 工作/周报.md --from ./report.md
+qs cat 工作/周报.md
+qs grep 关键字
+qs append 工作/周报.md --from ./extra.md
+qs lock 工作/周报.md
+qs edit 工作/周报.md
+qs share send 工作/周报.md --user alice
 qs share inbox
 qs share list
 qs share create /docs --expires 7d
 qs share revoke /docs
-qs share create 周报 --text --expires 30m --copy
+qs share create 工作/周报.md --online --expires 30m --copy
 qs upload ./report.pdf --share --expires 24h
 ```
 
-文本支持标准输入、文件和编辑器。默认读取 EDITOR，可通过 `qs config set editor <可执行文件路径>` 指定等待编辑完成的程序。编辑过程中会创建临时明文文件。受锁保护的文本编辑时需要输入六位 PIN，`text unlock` 表示永久移除编辑锁。写入遇到版本冲突会停止。
+文本支持标准输入、文件和编辑器。默认读取 EDITOR，可通过 `qs config set editor <可执行文件路径>` 指定等待编辑完成的程序。编辑过程中会创建临时明文文件。受锁保护的文本编辑时需要输入六位 PIN，`qs unlock` 表示永久移除编辑锁。写入遇到版本冲突会停止。
 
 公开链接可被持有者访问，省略有效期表示不指定链接过期时间，文件自身过期后仍会失效。重新创建链接可能改变原有访问保护。有效期单位为 m、h、d。
 

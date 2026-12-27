@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { cli, flags, ApiError } from "./core.js";
 import "./files.js";
-import "./text.js";
+import "./documents.js";
 import "./vault.js";
 import "./ai.js";
 const descriptions: Record<string, string> = {
@@ -23,8 +23,13 @@ const descriptions: Record<string, string> = {
   upload: "分片上传文件或目录",
   file: "写入和列出文件",
   folder: "列出文件夹",
-  text: "管理文本与编辑锁",
-  group: "管理文本分组",
+  create: "新建永久文档",
+  grep: "搜索文件正文",
+  edit: "编辑文件",
+  append: "追加正文",
+  lock: "锁定编辑",
+  unlock: "移除编辑锁",
+  "change-pin": "修改编辑密码",
   share: "公开链接与用户分享",
   vault: "管理保险库与本机解锁",
   run: "为指定子进程注入保险库字段",

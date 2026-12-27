@@ -13,7 +13,16 @@ import { origin, send, one } from "../dist/core.js";
 import { nodes, resolveNode, safeName, seconds } from "../dist/files.js";
 import { reference } from "../dist/vault.js";
 test("CLI help and version", () => {
-  for (const arg of ["--version", "--help", "vault", "ai", "text", "share"]) {
+  for (const arg of [
+    "--version",
+    "--help",
+    "vault",
+    "ai",
+    "edit",
+    "create",
+    "grep",
+    "share",
+  ]) {
     const r = spawnSync(process.execPath, ["dist/index.js", arg, "--help"], {
       encoding: "utf8",
     });

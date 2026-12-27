@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { readFileSync } from "node:fs";
 export const cli = new Command()
   .name("qs")
-  .version("0.1.1")
+  .version("0.2.0")
   .description("QuickShare 命令行")
   .option(
     "--profile <profile>",

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+*.tgz
+.env*
+*.local
+*.dpapi
+coverage/
+.vscode/
+.DS_Store

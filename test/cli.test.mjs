@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { randomBytes, webcrypto } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { argon2id } from "hash-wasm";
@@ -12,6 +12,18 @@ import { directory, Store } from "../dist/store.js";
 import { origin, send, one } from "../dist/core.js";
 import { nodes, resolveNode, safeName, seconds } from "../dist/files.js";
 import { reference } from "../dist/vault.js";
+test("build emits only current CLI modules", () => {
+  const expected = readdirSync("src")
+    .filter((name) => name.endsWith(".ts"))
+    .map((name) => name.slice(0, -3) + ".js")
+    .sort();
+  assert.deepEqual(
+    readdirSync("dist")
+      .filter((name) => name.endsWith(".js"))
+      .sort(),
+    expected,
+  );
+});
 test("CLI help and version", () => {
   for (const arg of [
     "--version",

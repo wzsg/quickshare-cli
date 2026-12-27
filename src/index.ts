@@ -34,7 +34,7 @@ const descriptions: Record<string, string> = {
   vault: "管理保险库与本机解锁",
   run: "为指定子进程注入保险库字段",
   ai: "AI 对话、模型、用量与操作计划",
-  config: "设置文本编辑器",
+  config: "设置本地编辑器",
   completion: "生成命令补全脚本",
 };
 for (const cmd of cli.commands)

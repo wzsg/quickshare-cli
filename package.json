@@ -1,7 +1,7 @@
 {
   "name": "@wzsg/quickshare-cli",
-  "version": "0.2.0",
-  "description": "QuickShare command line client for files, documents, sharing, vault and AI",
+  "version": "0.2.1",
+  "description": "QuickShare CLI for file management, online editing, sharing, vault and AI",
   "type": "module",
   "bin": {
     "qs": "dist/index.js",
@@ -23,7 +23,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc",
     "test": "pnpm run build && node --test test/*.test.mjs",
     "prepack": "npm run build"
   },

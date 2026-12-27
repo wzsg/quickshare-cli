@@ -1,6 +1,6 @@
 # QuickShare CLI
 
-用 TypeScript 编写的 QuickShare 命令行客户端。可管理文件、文本、分享链接和保险库，并可调用站点提供的 AI 助手。
+用 TypeScript 编写的 QuickShare 命令行客户端。可管理文件和文件夹、编辑文档、管理分享链接和保险库，并可调用站点提供的 AI 助手。
 
 ## 从源码安装
 
@@ -73,7 +73,7 @@ qs share create 工作/周报.md --online --expires 30m --copy
 qs upload ./report.pdf --share --expires 24h
 ```
 
-文本支持标准输入、文件和编辑器。默认读取 EDITOR，可通过 `qs config set editor <可执行文件路径>` 指定等待编辑完成的程序。编辑过程中会创建临时明文文件。受锁保护的文本编辑时需要输入六位 PIN，`qs unlock` 表示永久移除编辑锁。写入遇到版本冲突会停止。
+新建和编辑文档时可从标准输入或本地文件读取正文，也可以打开编辑器。默认读取 EDITOR，可通过 `qs config set editor <可执行文件路径>` 指定等待编辑完成的程序。编辑过程中会创建临时明文文件。编辑已锁定的文档时需要输入六位 PIN，`qs unlock` 表示永久移除编辑锁。写入遇到版本冲突会停止。
 
 公开链接可被持有者访问，省略有效期表示不指定链接过期时间，文件自身过期后仍会失效。重新创建链接可能改变原有访问保护。有效期单位为 m、h、d。
 

@@ -134,3 +134,47 @@ test(
     assert.equal(await store.secret("vault"), undefined);
   },
 );
+import { PassThrough, Writable } from "node:stream";
+import { readMasked } from "../dist/masked.js";
+
+function prompt() {
+  const input = new PassThrough();
+  input.setRawMode = (value) => {
+    input.isRaw = value;
+  };
+  let screen = "";
+  const output = new Writable({
+    write(chunk, encoding, done) {
+      screen += chunk.toString();
+      done();
+    },
+  });
+  const result = readMasked("test", input, output);
+  return { input, result, screen: () => screen };
+}
+
+test("Windows Backspace removes a character even with a printable payload", async () => {
+  const p = prompt();
+  p.input.write("ab");
+  p.input.emit("keypress", "x", { name: "backspace" });
+  p.input.write("c\r");
+  assert.equal(await p.result, "ac");
+  assert.ok(p.screen().endsWith("**\b \b*\n"));
+  assert.equal(p.input.isRaw, false);
+  assert.equal(p.input.listenerCount("keypress"), 0);
+});
+test("masked input handles Backspace, DEL, Delete, clear and Unicode", async () => {
+  for (const seq of ["\b", "\x7f", "\x1b[3~"]) {
+    const p = prompt();
+    p.input.write(seq + "discard\x15密🔐" + seq + "码 1!\r");
+    assert.equal(await p.result, "密码 1!");
+    assert.doesNotMatch(p.screen(), /discard|密|🔐|码/);
+  }
+});
+test("cancel restores terminal mode without echoing secrets", async () => {
+  const p = prompt();
+  p.input.write("sample\x03");
+  await assert.rejects(p.result, /取消/);
+  assert.equal(p.input.isRaw, false);
+  assert.ok(!p.screen().includes("sample"));
+});

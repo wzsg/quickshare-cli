@@ -1,6 +1,6 @@
 {
   "name": "@wzsg/quickshare-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "QuickShare command line client for files, notes, sharing, vault and AI",
   "type": "module",
   "bin": {

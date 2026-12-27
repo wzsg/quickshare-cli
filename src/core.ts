@@ -1,5 +1,6 @@
+import { readMasked } from "./masked.js";
 import { Command } from "commander";
-import { confirm, password } from "@inquirer/prompts";
+import { confirm } from "@inquirer/prompts";
 import { hostname } from "node:os";
 import { setTimeout as sleep } from "node:timers/promises";
 import { Store, directory, atomic } from "./store.js";
@@ -7,7 +8,7 @@ import { join } from "node:path";
 import { readFileSync } from "node:fs";
 export const cli = new Command()
   .name("qs")
-  .version("0.1.0")
+  .version("0.1.1")
   .description("QuickShare 命令行")
   .option(
     "--profile <profile>",
@@ -40,7 +41,7 @@ export async function ask(message: string) {
 }
 export async function secret(message: string) {
   if (!interactive()) throw Error("需要交互式终端");
-  return password({ message, mask: true }, { output: process.stderr });
+  return readMasked(message);
 }
 export function out(data: unknown) {
   if (flags().quiet) return;
